@@ -1,5 +1,6 @@
 const inputBox = document.getElementById("task-input");
 const listContainer = document.getElementById("task-list");
+const taskCounter = document.getElementById("task-count");
 
 function addTask() {
   if (inputBox.value.trim() === '') {
@@ -17,6 +18,7 @@ function addTask() {
     
     inputBox.value = "";
     saveTasks();
+    updateTaskCount();
   }
 }
 
@@ -24,10 +26,12 @@ listContainer.addEventListener("click", function(e) {
   if (e.target.tagName === "LI") {
     e.target.classList.toggle("checked");
     saveTasks();
+    updateTaskCount()
   }
   else if (e.target.tagName === "SPAN") {
     e.target.parentElement.remove();
     saveTasks();
+    updateTaskCount()
   }
 });
 
@@ -40,6 +44,11 @@ function loadTasks() {
   if (savedTasks) {
     listContainer.innerHTML = savedTasks;
   }
+  updateTaskCount()
+}
+function updateTaskCount() {
+  const taskCount = listContainer.getElementsByTagName("li").length;
+  taskCounter.textContent = `Total Tasks: ${taskCount}`;
 }
 
 loadTasks();

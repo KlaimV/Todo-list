@@ -98,3 +98,16 @@ ul li span {
 ul li span:hover {
   background-color: #f2f2f2;
 }
+.task-count {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 15px;
+  color: #555;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.task-count strong {
+  color: #D8A25E; 
+  font-size: 18px;
+}
