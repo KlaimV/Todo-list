@@ -1,7 +1,7 @@
 *{
   margin: 0;
   padding: 0;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   box-sizing: border-box;
 }
 .container {
@@ -55,4 +55,31 @@
   border: none;
   border-radius: 5px;
   cursor: pointer;
+}
+ul li{
+  list-style: none;
+  font-size: 19px;
+  padding: 12px 8px 12px 50px;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+}
+ul li::before {
+  position: absolute;
+  content: "";
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  background-image: url('circle.png');
+  background-size: cover;
+  background-position: center;
+  top: 12px;
+  left: 8px;
+}
+ul li.checked {
+  text-decoration: line-through;
+  color: #999;
+}
+ul li.checked::before {
+  background-image: url('check-mark.png');
 }
